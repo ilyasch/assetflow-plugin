@@ -6,7 +6,7 @@
         "com.openai": {
           "auth": {
             "type": "oauth",
-            "authorizationUrl": "https://connect.myassetsflow.app/auth",
+            "authorizationUrl": "https://connect.myassetsflow.app/auth?scope=assets%3Aread",
             "tokenUrl": "https://connect.myassetsflow.app/token",
             "client": {
               "mode": "provided",
