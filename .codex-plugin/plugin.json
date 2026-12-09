@@ -79,7 +79,8 @@
       "Read shared assets",
       "Read maintenance tasks",
       "Read task schedules"
-    ]
+    ],
+    "developerName": "AssetFlow"
   },
   "author": {
     "name": "AssetFlow",
