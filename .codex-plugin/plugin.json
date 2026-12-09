@@ -79,7 +79,11 @@
       "Read shared assets",
       "Read maintenance tasks",
       "Read task schedules"
-    ]
+    ],
+    "developerName": "AssetFlow",
+    "supportURL": "https://myassetsflow.com/",
+    "privacyPolicyURL": "https://myassetsflow.app/privacy",
+    "termsOfServiceURL": "https://myassetsflow.app/terms"
   },
   "author": {
     "name": "AssetFlow",
