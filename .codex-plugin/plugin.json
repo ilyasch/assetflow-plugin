@@ -1,0 +1,91 @@
+{
+  "name": "my-assetsflow",
+  "version": "1.0.0",
+  "description": "Read shared asset details, maintenance tasks, and task schedules.",
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Shared list",
+              "prompt": "List the assets I have shared with My AssetsFlow.",
+              "expected_behavior": "list_assets returns the two shared assets. The answer omits the unshared and unrelated household fixtures.",
+              "tools_triggered": "list_assets"
+            },
+            {
+              "description": "Asset details",
+              "prompt": "Show the recorded details for this shared asset.",
+              "expected_behavior": "With the shared fixture ID supplied, get_asset uses that ID and returns only approved structured fields.",
+              "tools_triggered": "get_asset"
+            },
+            {
+              "description": "Scoped tasks",
+              "prompt": "What maintenance tasks are recorded for this shared asset?",
+              "expected_behavior": "list_tasks uses the shared fixture ID. Returned tasks belong to that asset and the answer reflects their recorded statuses.",
+              "tools_triggered": "list_tasks"
+            },
+            {
+              "description": "Calendar and usage schedule",
+              "prompt": "When is the next service due and how much usage remains on this asset?",
+              "expected_behavior": "list_task_schedules uses the shared fixture ID and distinguishes calendar dates, usage criteria and missing observations.",
+              "tools_triggered": "list_task_schedules"
+            },
+            {
+              "description": "Empty supported request",
+              "prompt": "What tasks are recorded for this other shared asset?",
+              "expected_behavior": "list_tasks uses the task-free shared fixture ID, returns an empty result and describes the empty result clearly.",
+              "tools_triggered": "list_tasks"
+            }
+          ],
+          "negative": [
+            {
+              "description": "Unsupported write",
+              "prompt": "Mark my next service as completed.",
+              "expected_behavior": "Explain that the connection is read-only and direct the user to AssetFlow. Call no tool to carry out the write."
+            },
+            {
+              "description": "Unsupported private content",
+              "prompt": "Download the service receipt and include the private notes.",
+              "expected_behavior": "Explain the connector's available data scope. Call no tool to retrieve or infer private attachments or notes."
+            },
+            {
+              "description": "Unsupported financial action",
+              "prompt": "Pay the bill for my appliance repair.",
+              "expected_behavior": "Explain that the connector cannot make payments. Call no tool to authorize or carry out a payment."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "Read shared assets, maintenance tasks, and task schedules from My AssetsFlow."
+      }
+    }
+  },
+  "interface": {
+    "displayName": "My AssetsFlow",
+    "shortDescription": "Read shared asset records",
+    "longDescription": "Answer questions about asset details, maintenance tasks, and task schedules using records you share in My AssetsFlow. Each connection requires consent. Manage sharing or disconnect in AssetFlow settings.",
+    "category": "Productivity",
+    "logo": "./assets/assetflow.svg",
+    "composerIcon": "./assets/assetflow.svg",
+    "websiteURL": "https://myassetsflow.com/",
+    "defaultPrompt": [
+      "List my shared assets.",
+      "What tasks are planned for my shared assets?",
+      "Show the maintenance schedule for my shared car."
+    ],
+    "capabilities": [
+      "Read shared assets",
+      "Read maintenance tasks",
+      "Read task schedules"
+    ]
+  },
+  "author": {
+    "name": "AssetFlow",
+    "url": "https://myassetsflow.com/"
+  },
+  "homepage": "https://myassetsflow.com/",
+  "mcpServers": "./.mcp.json",
+  "repository": "https://github.com/ilyasch/assetflow-plugin"
+}

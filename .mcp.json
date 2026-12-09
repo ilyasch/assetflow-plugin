@@ -1,0 +1,21 @@
+{
+  "mcpServers": {
+    "my-assetsflow": {
+      "url": "https://mcp.myassetsflow.app/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://connect.myassetsflow.app/auth",
+            "tokenUrl": "https://connect.myassetsflow.app/token",
+            "client": {
+              "mode": "provided",
+              "clientId": "8c39868c-f9b6-4c4e-b0f7-79ac0208d3d0",
+              "tokenEndpointAuthMethod": "none"
+            }
+          }
+        }
+      }
+    }
+  }
+}
