@@ -20,32 +20,29 @@ done
 
 See [Copilot's skill installation reference](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills). To remove manually installed skills, remove only the three AssetFlow skill directories.
 
-The production endpoint is `https://mcp.myassetsflow.app/mcp`. The client needs an AssetFlow-approved public OAuth registration and must complete browser consent. Codex CLI passed browser consent and production reads of assets, tasks, and task schedules on macOS. Sharing-denial and post-revocation checks are pending. The other setup paths are candidates and require their own approved registrations and production reads.
+The production endpoint is `https://mcp.myassetsflow.app/mcp`. Sign in to My AssetsFlow in the browser, review the requested read access, and approve. The automatic enrollment instructions below are for the upcoming issuer release. The existing Codex public-client setup has passed production consent and reads.
 
 ## Codex CLI
 
-Merge this entry into your user Codex configuration and run `codex mcp login my-assetsflow`. Use the callback and port for the approved Codex CLI client.
-
-```toml
-[mcp_servers.my-assetsflow]
-url = "https://mcp.myassetsflow.app/mcp"
-scopes = ["assets:read"]
-
-[mcp_servers.my-assetsflow.oauth]
-client_id = "e4bab2c1-4d1b-4365-b84e-a82b6086c59d"
-callback_url = "http://127.0.0.1:8765/callback"
-callback_port = 8765
+```sh
+codex mcp add my-assetsflow --url https://mcp.myassetsflow.app/mcp
+codex mcp login my-assetsflow
 ```
 
-Open a fresh Codex session after consent. To remove the entry, run `codex mcp logout my-assetsflow` followed by `codex mcp remove my-assetsflow`.
+Open a fresh Codex session after consent and use `/mcp` to check the connection. To uninstall, run `codex mcp logout my-assetsflow` and `codex mcp remove my-assetsflow`. [Codex MCP guide](https://learn.chatgpt.com/docs/extend/mcp)
 
 ## Claude Code
 
-[Claude Code's remote MCP guide](https://code.claude.com/docs/en/mcp) documents adding an HTTP server with a public client ID and fixed callback port. Once AssetFlow has qualified that registration, use the registered values with `claude mcp add --transport http --scope user --client-id CLIENT_ID --callback-port PORT my-assetsflow https://mcp.myassetsflow.app/mcp`. Sign in with `claude mcp login my-assetsflow` or the interactive `/mcp` panel. Remove the entry with `claude mcp remove --scope user my-assetsflow`.
+```sh
+claude mcp add --transport http --scope user my-assetsflow https://mcp.myassetsflow.app/mcp
+claude mcp login my-assetsflow
+```
+
+You can also sign in from `/mcp`. To uninstall, run `claude mcp remove --scope user my-assetsflow`. [Claude Code MCP guide](https://code.claude.com/docs/en/mcp)
 
 ## GitHub Copilot CLI
 
-Once the callback and public client are qualified, merge this example into `~/.copilot/mcp-config.json` with the approved client ID and run `/mcp auth my-assetsflow`. To uninstall, remove the entry through `/mcp` or remove the `my-assetsflow` key from the user MCP configuration.
+Your organization must allow third-party MCP servers. Merge the entry into `~/.copilot/mcp-config.json`, then run `/mcp auth my-assetsflow`. To uninstall, remove the entry through `/mcp` or from the file.
 
 ```json
 {
@@ -53,22 +50,17 @@ Once the callback and public client are qualified, merge this example into `~/.c
     "my-assetsflow": {
       "type": "http",
       "url": "https://mcp.myassetsflow.app/mcp",
-      "oauthClientId": "APPROVED_CLIENT_ID",
-      "oauthPublicClient": true,
-      "oauthScopes": ["assets:read"],
       "tools": ["list_assets", "get_asset", "list_tasks", "list_task_schedules"]
     }
   }
 }
 ```
 
-[Copilot CLI reference](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference)
+[Copilot CLI reference](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference#remote-server-configuration-fields)
 
 ## OpenCode
 
-OpenCode 2.2.7 reached the production OAuth discovery endpoint from an isolated profile. URL-only setup stopped before browser consent because the issuer does not support dynamic client registration.
-
-After AssetFlow approves a dedicated public client, merge the following example into `opencode.json`. Replace the OAuth client ID with the approved value. The loopback URL is a candidate and must match the registration exactly.
+Merge the entry into your OpenCode v2 configuration and run `opencode mcp auth my-assetsflow`.
 
 ```json
 {
@@ -76,24 +68,38 @@ After AssetFlow approves a dedicated public client, merge the following example 
     "servers": {
       "my-assetsflow": {
         "type": "remote",
-        "url": "https://mcp.myassetsflow.app/mcp",
-        "oauth": {
-          "client_id": "APPROVED_CLIENT_ID",
-          "scope": "assets:read",
-          "callback_port": 19876,
-          "redirect_uri": "http://127.0.0.1:19876/callback"
-        }
+        "url": "https://mcp.myassetsflow.app/mcp"
       }
     }
   }
 }
 ```
 
-Run `opencode mcp auth my-assetsflow` to open browser consent. To uninstall, run `opencode mcp logout my-assetsflow` and remove its key from the MCP configuration. [OpenCode OAuth configuration](https://opencode.ai/docs/mcp-servers/#pre-registered-clients)
+To uninstall, run `opencode mcp logout my-assetsflow` and remove its key from the MCP configuration. [OpenCode MCP guide](https://opencode.ai/docs/mcp-servers/#client-registration)
 
 ## Cursor CLI
 
-The [Cursor MCP guide](https://cursor.com/guides/coding-agent-mcp) describes remote HTTP configuration in `~/.cursor/mcp.json`. The CLI's exact callback and public-client support are pending qualification. Use the CLI's MCP view to connect and remove the configuration key to uninstall once supported.
+Merge the entry into `~/.cursor/mcp.json` and run `cursor-agent mcp login my-assetsflow`. To uninstall, remove the entry from the same file.
+
+```json
+{
+  "mcpServers": {
+    "my-assetsflow": {
+      "url": "https://mcp.myassetsflow.app/mcp"
+    }
+  }
+}
+```
+
+[Cursor MCP guide](https://cursor.com/guides/coding-agent-mcp)
+
+## Web assistants
+
+Use the same MCP URL. These setup paths also need hosted acceptance on the upcoming release.
+
+- In ChatGPT, add the MCP URL to a custom app and choose client metadata document (CIMD) registration. [ChatGPT custom MCP guide](https://developers.openai.com/api/docs/guides/custom-mcp-server)
+- In Claude, add a custom connector, choose OAuth, then select **Claude's OAuth client (CIMD)**. [Claude remote connectors guide](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp)
+- In Mistral Vibe Work, an administrator can use **Add Connector** and **Custom MCP Connector**. Vibe detects OAuth and starts consent. [Mistral MCP guide](https://docs.mistral.ai/vibe/work/web/connectors/mcp-connectors)
 
 ## After signing in
 
