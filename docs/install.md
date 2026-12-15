@@ -1,26 +1,40 @@
-# CLI installation
+# Connect My AssetsFlow
 
-Install the skills by copying each folder from `skills/` into the user directory for your client. Restart the CLI or start a fresh session. The paths below are for macOS and Linux with default client directories.
+You’ll need a [My AssetsFlow account](https://myassetsflow.app/) and an assistant account that allows remote MCP connections. The CLI steps use the assistant already installed and signed in on your computer.
 
-| Client | User skill directory | macOS version checked | Production OAuth and read |
-| --- | --- | --- | --- |
-| Codex CLI | `~/.codex/skills/` | 0.174.0 | OAuth and reads passed |
-| Claude Code | `~/.claude/skills/` | 2.1.332 | Pending registration and callback support |
-| GitHub Copilot CLI | `~/.copilot/skills/` | 1.0.118 | Pending registration and callback qualification |
-| OpenCode | `~/.config/opencode/skills/` | 2.2.7 | Pending registration |
-| Cursor CLI | `~/.cursor/skills/` | 2026.11.13-eacade1 | Pending registration and callback qualification |
+1. In My AssetsFlow, edit an asset you’d like to use. Enable **Share this asset with connected assistants** and save. This setting applies to all assistants you connect.
+2. Follow the steps for your assistant below. Use this server URL, including `/mcp`.
 
-For GitHub Copilot CLI, you can also run the native installer from the downloaded source directory:
+   ```text
+   https://mcp.myassetsflow.app/mcp
+   ```
 
-```sh
-for skill in assetflow-find-assets assetflow-maintenance-brief assetflow-asset-review; do
-  copilot skill add "./skills/$skill" || break
-done
-```
+3. When your browser opens My AssetsFlow, sign in to the account that owns or has access to the shared asset. Review the requested read access and approve the connection.
 
-See [Copilot's skill installation reference](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills). To remove manually installed skills, remove only the three AssetFlow skill directories.
+## ChatGPT web
 
-The production endpoint is `https://mcp.myassetsflow.app/mcp`. Sign in to My AssetsFlow in the browser, review the requested read access, and approve. The automatic enrollment instructions below are for the upcoming issuer release. The existing Codex public-client setup has passed production consent and reads.
+1. Open **Plugins**, select **+**, then choose **Add custom MCP server**.
+2. Enter **My AssetsFlow** and the server URL. Choose **OAuth** and select **Client ID Metadata Document (CIMD)** if the registration options are shown.
+3. Review the prompt, choose **Create as a plugin**, and complete the My AssetsFlow sign-in. Install the plugin in your workspace if prompted.
+4. In a new chat, type `@` and select **My AssetsFlow**.
+
+If the add option is missing, check your ChatGPT plan and workspace permissions. [ChatGPT custom MCP guide](https://developers.openai.com/api/docs/guides/custom-mcp-server)
+
+## Claude web
+
+1. Open **Connectors**, select **Add**, and choose **Add custom connector**.
+2. Enter the server URL. Choose **OAuth** and select **Claude’s OAuth client (CIMD)**.
+3. Click **Connect** and complete the My AssetsFlow sign-in. Enable the connector from the conversation’s **+** menu.
+
+Free accounts can add one custom connector. In a managed workspace, ask an owner or authorized administrator to add the connector, then connect it from your own account. [Claude connectors guide](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp)
+
+## Mistral Vibe Work
+
+1. In [Vibe Work](https://chat.mistral.ai/work), open **Connectors**, choose **Add connector**, and select **Custom MCP Connector**.
+2. Name the connector `MyAssetsFlow` and enter the server URL. Vibe detects **OAuth 2.1**. Add the connector and complete the My AssetsFlow sign-in.
+3. Open the connector and choose **Try now**, or select it when starting a task.
+
+If connector creation is restricted, ask your Vibe workspace admin to add it. [Mistral MCP guide](https://docs.mistral.ai/vibe/work/web/connectors/mcp-connectors)
 
 ## Codex CLI
 
@@ -29,20 +43,22 @@ codex mcp add my-assetsflow --url https://mcp.myassetsflow.app/mcp
 codex mcp login my-assetsflow
 ```
 
-Open a fresh Codex session after consent and use `/mcp` to check the connection. To uninstall, run `codex mcp logout my-assetsflow` and `codex mcp remove my-assetsflow`. [Codex MCP guide](https://learn.chatgpt.com/docs/extend/mcp)
+Complete the browser sign-in. Start a Codex session and use `/mcp` to see the connection. [Codex MCP guide](https://learn.chatgpt.com/docs/extend/mcp)
 
 ## Claude Code
+
+Sign in to Claude Code with an account that includes Claude Code access. Your organization may also control which external connectors you can use.
 
 ```sh
 claude mcp add --transport http --scope user my-assetsflow https://mcp.myassetsflow.app/mcp
 claude mcp login my-assetsflow
 ```
 
-You can also sign in from `/mcp`. To uninstall, run `claude mcp remove --scope user my-assetsflow`. [Claude Code MCP guide](https://code.claude.com/docs/en/mcp)
+Complete the My AssetsFlow sign-in in your browser. You can also sign in or check the connection through `/mcp` in Claude Code. [Claude Code MCP guide](https://code.claude.com/docs/en/mcp)
 
 ## GitHub Copilot CLI
 
-Your organization must allow third-party MCP servers. Merge the entry into `~/.copilot/mcp-config.json`, then run `/mcp auth my-assetsflow`. To uninstall, remove the entry through `/mcp` or from the file.
+Merge this entry into `~/.copilot/mcp-config.json`, keeping any other configured servers.
 
 ```json
 {
@@ -56,30 +72,23 @@ Your organization must allow third-party MCP servers. Merge the entry into `~/.c
 }
 ```
 
-[Copilot CLI reference](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference#remote-server-configuration-fields)
+In an interactive Copilot CLI session, run `/mcp auth my-assetsflow` and complete the browser sign-in. If the server is disabled by your organization, ask your GitHub admin about third-party MCP access. [Copilot CLI reference](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference#remote-server-configuration-fields)
 
 ## OpenCode
 
-Merge the entry into your OpenCode v2 configuration and run `opencode mcp auth my-assetsflow`.
+From the project where you want to use My AssetsFlow, run the following in OpenCode v2. Add `--global` to the first command to make the connector available across your projects.
 
-```json
-{
-  "mcp": {
-    "servers": {
-      "my-assetsflow": {
-        "type": "remote",
-        "url": "https://mcp.myassetsflow.app/mcp"
-      }
-    }
-  }
-}
+```sh
+opencode mcp add my-assetsflow --url https://mcp.myassetsflow.app/mcp
+opencode mcp auth my-assetsflow
+opencode mcp list
 ```
 
-To uninstall, run `opencode mcp logout my-assetsflow` and remove its key from the MCP configuration. [OpenCode MCP guide](https://opencode.ai/docs/mcp-servers/#client-registration)
+You can also select the server from `/mcps` in an OpenCode session. Choose a model that supports tool calls. [OpenCode MCP guide](https://opencode.ai/docs/mcp-servers/#setup)
 
 ## Cursor CLI
 
-Merge the entry into `~/.cursor/mcp.json` and run `cursor-agent mcp login my-assetsflow`. To uninstall, remove the entry from the same file.
+Add the entry to `.cursor/mcp.json` for the current project or `~/.cursor/mcp.json` for all your projects.
 
 ```json
 {
@@ -91,30 +100,44 @@ Merge the entry into `~/.cursor/mcp.json` and run `cursor-agent mcp login my-ass
 }
 ```
 
-[Cursor MCP guide](https://cursor.com/guides/coding-agent-mcp)
+```sh
+cursor-agent mcp login my-assetsflow
+cursor-agent mcp list-tools my-assetsflow
+```
 
-## Web assistants
+Use the `agent` command in place of `cursor-agent` if your installation uses that name. If Cursor asks you to enable the connection, choose My AssetsFlow in `/mcp list` inside Cursor CLI. [Cursor MCP guide](https://cursor.com/guides/coding-agent-mcp)
 
-Use the same MCP URL. These setup paths also need hosted acceptance on the upcoming release.
+## Optional CLI skills
 
-- In ChatGPT, add the MCP URL to a custom app and choose client metadata document (CIMD) registration. [ChatGPT custom MCP guide](https://developers.openai.com/api/docs/guides/custom-mcp-server)
-- In Claude, add a custom connector, choose OAuth, then select **Claude's OAuth client (CIMD)**. [Claude remote connectors guide](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp)
-- In Mistral Vibe Work, an administrator can use **Add Connector** and **Custom MCP Connector**. Vibe detects OAuth and starts consent. [Mistral MCP guide](https://docs.mistral.ai/vibe/work/web/connectors/mcp-connectors)
+The MCP connection works on its own. Add the three skills to give your assistant ready-to-use workflows for finding assets, preparing a maintenance brief, and reviewing an individual asset.
 
-## After signing in
+1. In the [source repository](https://github.com/ilyasch/assetflow-plugin), choose **Code → Download ZIP** and extract it, or clone the repository. From `skills/`, copy the three folders with their `SKILL.md` files into your client’s user skill directory.
+2. Start a new CLI session and ask, “Use the AssetFlow maintenance brief skill to show my upcoming maintenance.”
 
-Ask “List up to three assets I've shared with this assistant.” Use an account with a shared asset to confirm the read. To revoke access, disconnect the assistant in My AssetsFlow settings. Local uninstall and server-side revocation are independent actions.
+| Client | Default user skill directory on macOS and Linux |
+| --- | --- |
+| Codex CLI | `~/.codex/skills/` |
+| Claude Code | `~/.claude/skills/` |
+| GitHub Copilot CLI | `~/.copilot/skills/` |
+| OpenCode | `~/.config/opencode/skills/` |
+| Cursor CLI | `~/.cursor/skills/` |
 
-## Optional setup check
+From the source folder, `sh scripts/check-setup.sh codex` checks for the CLI and skill files. Substitute `claude`, `copilot`, `opencode`, or `cursor-agent` for your client. Claude Code users can also run the [optional setup check hook](../hooks/README.md) at session start. Remove the AssetFlow skill folders to uninstall the skills.
 
-Run `sh scripts/check-setup.sh codex` from the downloaded repo. Substitute `claude`, `copilot`, `opencode`, or `cursor-agent` as needed. This checks for the CLI and the three skill files. For an opt-in Claude Code session hook, see [the hook example](../hooks/README.md).
+## Manage access
+
+- **Change which records are shared.** Edit the asset in My AssetsFlow, change **Share this asset with connected assistants**, and save. This affects future reads by all connected assistants.
+- **Reconnect.** Use the assistant’s **Connect** or **Reconnect** option or rerun its sign-in command above. Check that you’re using the intended My AssetsFlow account.
+- **Disconnect.** In My AssetsFlow, open **Settings → External AI connections**, find the assistant, and choose **Disconnect**. To remove the connector from the assistant’s menu, also remove it from the assistant’s settings or local MCP configuration. Information already present in prior conversations remains there until managed in the assistant.
 
 ## Troubleshooting
 
-| Symptom | Action |
+| What you see | What to check |
 | --- | --- |
-| Skills or tools are missing | Check the skill directory, inspect the client's MCP status, and start a fresh session. |
-| Browser callback fails | Check the CLI version and exact registered callback. For a fixed local port, check whether another process is already using it. |
-| Authorization expired | Reconnect using the client's browser login or MCP panel. |
-| The list is empty | Confirm at least one asset is shared with external AI in My AssetsFlow and that you signed in to the intended account. |
-| One asset is unavailable | Check that asset's sharing setting and your access to it in My AssetsFlow. |
+| The add or connect option is missing | Check your assistant plan and ask your workspace admin whether custom connectors are available. |
+| The browser signs in, but the terminal keeps waiting | Keep the CLI running and complete the sign-in in the browser it opened. If the client provides a sign-in prompt with instructions, follow them in that client. |
+| The tools are missing from the conversation | Open a fresh session, check the MCP status, and select or enable the My AssetsFlow connection. |
+| The list is empty or an asset is missing | Check the My AssetsFlow account you connected and confirm the asset’s sharing setting is enabled and saved. |
+| A maintenance date or remaining-usage value is missing | Check the task schedule and the latest recorded reading in My AssetsFlow. |
+
+[Product guide](https://myassetsflow.com/docs/en/connect-your-ai-assistant/) · [My AssetsFlow support](https://myassetsflow.com/)

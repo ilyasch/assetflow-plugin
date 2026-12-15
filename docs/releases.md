@@ -1,5 +1,5 @@
 # Releases
 
-Use a `cli-vMAJOR.MINOR.PATCH` Git tag for CLI source releases. Record the verified clients, versions, platforms, and remaining blockers in the release notes. Before marking a client verified, run fresh consent, an asset read, a maintenance read, an unshared-asset check, and a post-revocation check using a synthetic account. Publish the release from the reviewed commit.
+Use the [setup guide](install.md) to connect any listed client. To install or update the optional CLI skills, get the source and copy the AssetFlow skill folders into the appropriate directory in that guide. Start a fresh session after updating them.
 
-OpenAI review prereleases use their existing tags. For a future review submission, build the ZIP with `python3 scripts/review_package.py /absolute/path/assetflow-review.zip`. Only the review manifest, remote configuration, icon, and approved review README are included. Keep CLI release tags independent from review uploads.
+On [GitHub Releases](https://github.com/ilyasch/assetflow-plugin/releases), `cli-v` tags identify CLI source releases and `-review` prereleases are OpenAI review packages. You can also download the current skill source from the repository’s **Code** menu.
