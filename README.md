@@ -20,6 +20,6 @@ Your assistant account or workspace needs to allow remote MCP connections. The [
 - “Summarize the recorded details and next service for my car. Tell me which details are missing.”
 - “Show calendar deadlines and remaining usage separately for my lawn mower.”
 
-The [optional CLI skills](docs/install.md#optional-cli-skills) guide your assistant through asset lookup, a maintenance brief, and an asset review. The [tool reference](docs/tools.md) describes the available data.
+The [optional CLI skills](docs/install.md#optional-cli-skills) follow the [Agent Skills standard](https://agentskills.io/specification). Copy the skill folders to give your assistant workflows for asset lookup, a maintenance brief, and an asset review. The [tool reference](docs/tools.md) describes the available data.
 
 [Troubleshooting](docs/install.md#troubleshooting) · [Change sharing or disconnect](docs/install.md#manage-access) · [Downloads](docs/releases.md) · [Product support](https://myassetsflow.com/) · [Privacy](https://myassetsflow.app/privacy) · [Terms](https://myassetsflow.app/terms)

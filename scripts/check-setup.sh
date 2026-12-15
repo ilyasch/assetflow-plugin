@@ -6,8 +6,8 @@ case "${1:-}" in
   claude) directory="${CLAUDE_CONFIG_DIR:-$HOME/.claude}/skills" ;;
   copilot) directory="${COPILOT_HOME:-$HOME/.copilot}/skills" ;;
   opencode) directory="${XDG_CONFIG_HOME:-$HOME/.config}/opencode/skills" ;;
-  cursor-agent) directory="$HOME/.cursor/skills" ;;
-  *) printf '%s\n' 'Usage: check-setup.sh codex|claude|copilot|opencode|cursor-agent' >&2; exit 2 ;;
+  cursor-agent|agent) directory="$HOME/.cursor/skills" ;;
+  *) printf '%s\n' 'Usage: check-setup.sh codex|claude|copilot|opencode|cursor-agent|agent' >&2; exit 2 ;;
 esac
 status=0
 if ! command -v "$1" >/dev/null 2>&1; then

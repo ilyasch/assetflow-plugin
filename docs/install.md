@@ -109,12 +109,14 @@ Use the `agent` command in place of `cursor-agent` if your installation uses tha
 
 ## Optional CLI skills
 
-The MCP connection works on its own. Add the three skills to give your assistant ready-to-use workflows for finding assets, preparing a maintenance brief, and reviewing an individual asset.
+The MCP connection works on its own. The three optional [Agent Skills](https://agentskills.io/home) are Markdown folders your CLI can load for asset lookup, a maintenance brief, or an asset review.
 
-1. In the [source repository](https://github.com/ilyasch/assetflow-plugin), choose **Code → Download ZIP** and extract it, or clone the repository. From `skills/`, copy the three folders with their `SKILL.md` files into your client’s user skill directory.
+1. In the [source repository](https://github.com/ilyasch/assetflow-plugin), choose **Code → Download ZIP** and extract it, or clone the repository. Use your file manager or terminal to copy the three folders from `skills/` into your client’s user skill directory. Keep each folder name and its `SKILL.md` together.
 2. Start a new CLI session and ask, “Use the AssetFlow maintenance brief skill to show my upcoming maintenance.”
 
-| Client | Default user skill directory on macOS and Linux |
+`~` refers to your user home directory. Use your client’s configured skill directory if you have customized it.
+
+| Client | User skill directory |
 | --- | --- |
 | Codex CLI | `~/.codex/skills/` |
 | Claude Code | `~/.claude/skills/` |
@@ -122,7 +124,14 @@ The MCP connection works on its own. Add the three skills to give your assistant
 | OpenCode | `~/.config/opencode/skills/` |
 | Cursor CLI | `~/.cursor/skills/` |
 
-From the source folder, `sh scripts/check-setup.sh codex` checks for the CLI and skill files. Substitute `claude`, `copilot`, `opencode`, or `cursor-agent` for your client. Claude Code users can also run the [optional setup check hook](../hooks/README.md) at session start. Remove the AssetFlow skill folders to uninstall the skills.
+### Optional setup check
+
+From the downloaded source folder, use the command for your operating system to check for the CLI and the three skill files.
+
+- macOS or Linux — `sh scripts/check-setup.sh codex`
+- Windows PowerShell — `.\scripts\check-setup.ps1 codex`
+
+Replace `codex` with `claude`, `copilot`, `opencode`, `cursor-agent`, or `agent` as needed. Claude Code users can also enable the [optional setup check hook](../hooks/README.md). Remove the three AssetFlow skill folders to uninstall them.
 
 ## Manage access
 
