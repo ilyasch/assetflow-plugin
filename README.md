@@ -12,7 +12,11 @@ Find assets you’ve shared in My AssetsFlow, review their recorded details, and
 
 **Terminal** · [Codex CLI](docs/install.md#codex-cli) · [Claude Code](docs/install.md#claude-code) · [GitHub Copilot CLI](docs/install.md#github-copilot-cli) · [OpenCode](docs/install.md#opencode) · [Cursor CLI](docs/install.md#cursor-cli)
 
+**Other clients** · [Custom assistant](docs/install.md#custom-assistant)
+
 Your assistant account or workspace needs to allow remote MCP connections. The [setup guide](docs/install.md) covers each client’s requirements.
+
+[Check your connection](docs/install.md#check-your-connection) after approving access.
 
 ## Try it
 
